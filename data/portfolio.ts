@@ -1,23 +1,166 @@
 ﻿export type Skill = {name:string; key:string; icon:string; items:string[]};
-export type Project = {title:string; category:string; type:'web'|'academic'|'experiment'; placeholder:boolean; description:string; stack:string[]; github:string; demo:string; image?:string; problem?:string; contribution?:string; lessons?:string};
+export type Project = {title:string; category:string; type:'web'|'academic'|'experiment'; placeholder:boolean; description:string; stack:string[]; github:string; demo:string; source?:string; image?:string; problem?:string; contribution?:string; lessons?:string};
 export const portfolio = {
   name:'Ram Prasad Remi', title:'Student Developer', email:'ramregmi057@gmail.com',
   github:'https://github.com/ramregmi1',
   linkedin:'https://www.linkedin.com/in/ram-undefined-0724b5456/',
   resume:'/resume.pdf', photo:'',
   skills: [
-    {name:'Programming languages', key:'Languages', icon:'{ }', items:[]},
-    {name:'Frontend development', key:'Frontend', icon:'</>', items:[]},
-    {name:'Backend development', key:'Backend', icon:'[ ]', items:[]},
-    {name:'Databases', key:'Databases', icon:'â–¤', items:[]},
-    {name:'Developer tools', key:'Tools', icon:'>_', items:[]},
-    {name:'Currently learning', key:'Learning', icon:'â—Ž', items:[]},
-  ] as Skill[],
-  projects:[
-    {title:'Web development project',category:'Web',type:'web',placeholder:true,description:'Add a real website or application, its purpose, your contribution, and a screenshot.',stack:[],github:'',demo:''},
-    {title:'Academic project',category:'Academic',type:'academic',placeholder:true,description:'Showcase a course assignment, team project, or a solution created during your studies.',stack:[],github:'',demo:''},
-    {title:'Personal experiment',category:'Experiments',type:'experiment',placeholder:true,description:'Share a personal coding experiment, a prototype, or a learning challenge.',stack:[],github:'',demo:''},
-  ] as Project[],
+  {
+    "name": "Programming languages",
+    "key": "Languages",
+    "icon": "{ }",
+    "items": [
+      "C",
+      "C++",
+      "JavaScript",
+      "PHP"
+    ]
+  },
+  {
+    "name": "Frontend development",
+    "key": "Frontend",
+    "icon": "</>",
+    "items": [
+      "HTML",
+      "CSS",
+      "Responsive design",
+      "DOM & events"
+    ]
+  },
+  {
+    "name": "Backend coursework",
+    "key": "Backend",
+    "icon": "[ ]",
+    "items": [
+      "PHP forms",
+      "Server-side scripting",
+      "AJAX & XML"
+    ]
+  },
+  {
+    "name": "Databases — coursework",
+    "key": "Databases",
+    "icon": "▤",
+    "items": [
+      "SQL",
+      "MySQL",
+      "Relational databases",
+      "DBMS"
+    ]
+  },
+  {
+    "name": "Developer tools",
+    "key": "Tools",
+    "icon": ">_",
+    "items": [
+      "Git",
+      "GitHub",
+      "npm",
+      "PowerShell"
+    ]
+  },
+  {
+    "name": "CSIT coursework",
+    "key": "Coursework",
+    "icon": "◎",
+    "items": [
+      "OOP",
+      "Data Structures & Algorithms",
+      "Computer Networks",
+      "Operating Systems",
+      "Database Management",
+      "Computer Graphics",
+      "Cryptography",
+      "System Analysis & Design"
+    ]
+  }
+] as Skill[],
+  projects: [
+  {
+    "title": "Personal Developer Portfolio",
+    "category": "Web",
+    "type": "web",
+    "placeholder": false,
+    "description": "Responsive Next.js portfolio with light and dark themes, project showcases and a developer terminal.",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "CSS"
+    ],
+    "github": "https://github.com/ramregmi1/portfolio",
+    "demo": "https://ram-prasad-remi-portfolio.vercel.app/",
+    "contribution": "Set up the project locally, built it and published its source to GitHub."
+  },
+  {
+    "title": "Student Records Manager",
+    "category": "Guided practice",
+    "type": "academic",
+    "placeholder": false,
+    "description": "A C console example that stores student records, lists marks and calculates class summaries.",
+    "stack": [
+      "C",
+      "Structures",
+      "Arrays",
+      "Functions"
+    ],
+    "github": "",
+    "demo": "",
+    "source": "/csit-projects/student-records.zip",
+    "problem": "CSC115 — structured programming practice with validated input and calculations."
+  },
+  {
+    "title": "Library Book Manager",
+    "category": "Guided practice",
+    "type": "academic",
+    "placeholder": false,
+    "description": "A C++ console example for adding books and managing borrow and return status.",
+    "stack": [
+      "C++",
+      "OOP",
+      "Classes",
+      "Vectors"
+    ],
+    "github": "",
+    "demo": "",
+    "source": "/csit-projects/library-manager.zip",
+    "problem": "CSC166 — encapsulation and object state practice."
+  },
+  {
+    "title": "Study Planner",
+    "category": "Guided practice",
+    "type": "web",
+    "placeholder": false,
+    "description": "An interactive task planner with completion tracking and browser-local persistence.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "DOM"
+    ],
+    "github": "",
+    "demo": "/csit-projects/study-planner/index.html",
+    "problem": "CSC329 — responsive layout, JavaScript events, DOM and browser storage."
+  },
+  {
+    "title": "Course Notes Manager",
+    "category": "Guided practice",
+    "type": "web",
+    "placeholder": false,
+    "description": "A local PHP/MySQL sample for creating, viewing and deleting course notes.",
+    "stack": [
+      "PHP",
+      "MySQL",
+      "SQL",
+      "HTML"
+    ],
+    "github": "",
+    "demo": "",
+    "source": "/csit-projects/course-notes.zip",
+    "problem": "CSC329 and CSC265 — PHP forms, prepared SQL statements and database operations. Requires a local PHP/MySQL setup."
+  }
+] as Project[],
 };
 export const githubHandle = portfolio.github ? new URL(portfolio.github).pathname.split('/').filter(Boolean)[0] : '';
 
