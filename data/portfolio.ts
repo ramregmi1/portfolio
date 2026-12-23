@@ -84,6 +84,13 @@ export const portfolio = {
   }
 ] as Skill[],
   projects: [
+    /* ADVANCED_CSIT_START */
+    {"title":"Graph Route Engine","category":"C / DSA","type":"academic","placeholder":false,"description":"Guided project: a graph-based route finder with Dijkstra shortest paths, path reconstruction, unreachable-destination detection and weighted graph file input.","stack":["C","Graphs","Dijkstra","File I/O"],"github":"","demo":"","source":"/advanced-csit/route-engine.zip","problem":"Find the lowest-cost path between two nodes in a fictional campus graph.","lessons":"Adjacency matrices, shortest-path complexity, input validation and path reconstruction."},
+    {"title":"CPU Scheduling Simulator","category":"C++ / OS","type":"academic","placeholder":false,"description":"Guided project: compare FCFS, SJF and Round Robin policies with execution timelines, waiting times and turnaround metrics.","stack":["C++","OOP","STL","Operating Systems"],"github":"","demo":"","source":"/advanced-csit/cpu-scheduler.zip","problem":"Compare scheduling algorithms on the same simulated job workload.","lessons":"Polymorphism, queue scheduling, timing metrics and algorithm trade-offs."},
+    {"title":"Algorithm Lab","category":"Web","type":"web","placeholder":false,"description":"Guided project: an interactive sorting visualizer with three algorithms, comparison and swap counters, speed controls, and reversible step-by-step playback.","stack":["HTML","CSS","JavaScript","Algorithms"],"github":"","demo":"/advanced-csit/algorithm-lab/index.html","source":"/advanced-csit/algorithm-lab.zip","problem":"Make sorting algorithms easier to understand through visual, interactive demonstrations.","lessons":"DOM rendering, event handling, animation state, responsive design, algorithm complexity."},
+    {"title":"Campus Issue Tracker","category":"PHP / Database","type":"web","placeholder":false,"description":"Guided project: a local CRUD dashboard with issue creation, editing, deletion, priority and status filtering, search and summary counts.","stack":["PHP","MySQL","SQL","HTML","CSS"],"github":"","demo":"","source":"/advanced-csit/issue-tracker.zip","problem":"Organize project issues and track their progress using a relational database. Requires local PHP and MySQL.","lessons":"Database design, prepared statements, forms, server-side validation and CSRF protection."},
+    /* ADVANCED_CSIT_END */
+
   {
     "title": "Personal Developer Portfolio",
     "category": "Web",
