@@ -4,7 +4,7 @@ export const portfolio = {
   name:'Ram Prasad Remi', title:'Student Developer', email:'ramregmi057@gmail.com',
   github:'https://github.com/ramregmi1',
   linkedin:'https://www.linkedin.com/in/ram-undefined-0724b5456/',
-  resume:'/resume.pdf', photo:'',
+  resume:'/resume.pdf', photo:'/profile.jpg',
   skills: [
   {
     "name": "Programming Languages",
