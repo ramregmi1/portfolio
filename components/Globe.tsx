@@ -17,12 +17,12 @@ export default function Globe() {
     ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='rgba(167,139,250,.23)';ctx.lineWidth=1;ctx.stroke();
   }
   function size(){if(!canvas||!ctx)return;const rect=canvas.getBoundingClientRect();w=rect.width;h=rect.height;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);render()}
-  const tick=()=>{if(visible&&!document.hidden){angle+=.004;render()}frame=requestAnimationFrame(tick)};
-  const motion=()=>{cancelAnimationFrame(frame);if(reduced.matches)render();else frame=requestAnimationFrame(tick)};
+  let lastFrame=0; const tick=(now:number)=>{frame=0;if(!visible||document.hidden||reduced.matches)return;if(now-lastFrame>=33){angle+=.008;render();lastFrame=now}frame=requestAnimationFrame(tick)};
+  const motion=()=>{cancelAnimationFrame(frame);frame=0;if(reduced.matches)render();else if(visible&&!document.hidden){lastFrame=0;frame=requestAnimationFrame(tick)}};
   const move=(e:PointerEvent)=>{if(reduced.matches)return;const b=canvas.getBoundingClientRect();pointerX=(e.clientX-b.left-b.width/2)/b.width;pointerY=(e.clientY-b.top-b.height/2)/b.height};
   const leave=()=>{pointerX=0;pointerY=0};
-  const resize=new ResizeObserver(size);resize.observe(canvas);const intersection=new IntersectionObserver(e=>{visible=e[0].isIntersecting});intersection.observe(canvas);container.addEventListener('pointermove',move);container.addEventListener('pointerleave',leave);reduced.addEventListener('change',motion);size();motion();
-  return()=>{cancelAnimationFrame(frame);resize.disconnect();intersection.disconnect();container.removeEventListener('pointermove',move);container.removeEventListener('pointerleave',leave);reduced.removeEventListener('change',motion)};
+  const resize=new ResizeObserver(size);resize.observe(canvas);const intersection=new IntersectionObserver(e=>{visible=e[0].isIntersecting;motion()});intersection.observe(canvas);container.addEventListener('pointermove',move);container.addEventListener('pointerleave',leave);reduced.addEventListener('change',motion);document.addEventListener('visibilitychange',motion);size();motion();
+  return()=>{cancelAnimationFrame(frame);resize.disconnect();intersection.disconnect();container.removeEventListener('pointermove',move);container.removeEventListener('pointerleave',leave);reduced.removeEventListener('change',motion);document.removeEventListener('visibilitychange',motion)};
  },[]);
  return <div className="hero-art" ref={art} aria-label="Interactive abstract developer globe"><div className="art-top"><span>RPR / DIGITAL WORKSPACE</span><span>CREATIVE CODING</span></div><canvas ref={ref} aria-hidden="true"/><div className="orb-center" aria-hidden="true">{'</>'}</div><div className="float-code fc1" aria-hidden="true"><span>const</span> curiosity = true;</div><div className="float-code fc2" aria-hidden="true">learn(); <span>build();</span></div><div className="art-bottom"><span>DESIGN × CODE × CURIOSITY</span><span>RPR</span></div></div>
 }

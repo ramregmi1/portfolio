@@ -1,0 +1,5 @@
+# ID arrival burst
+P1 0 5
+P2 1 3
+P3 2 1
+P4 8 2

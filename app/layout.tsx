@@ -2,9 +2,12 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  twitter:{card:"summary_large_image",title:"Ram Prasad Remi | Student Developer",description:"BSc. CSIT student, web development projects and certifications.",images:["/portfolio-v3/social-preview.png"]},
+  metadataBase:new URL("https://ram-prasad-remi-portfolio.vercel.app"),
+  alternates:{canonical:"/"},
   title:'Ram Prasad Remi | Student Developer',
-  description:'Meet Ram Prasad Remi, a student developer exploring technology and building meaningful digital experiences.',
-  openGraph:{title:'Ram Prasad Remi | Student Developer',description:'Turning curiosity into code and ideas into reality.',type:'website'},
+  description:'Ram Prasad Remi — BSc. CSIT student developer at Nepalaya College. Explore web development projects, coursework, React certification and CV.',
+  openGraph:{title:'Ram Prasad Remi | Student Developer',description:'Turning curiosity into code and ideas into reality.',type:'website',url:'https://ram-prasad-remi-portfolio.vercel.app/',siteName:'Ram Prasad Remi | Developer Portfolio',images:[{url:'/portfolio-v3/social-preview.png',width:1200,height:630,alt:'Ram Prasad Remi, student developer'}]},
 };
 export const viewport: Viewport = {width:'device-width',initialScale:1,themeColor:'#080b14'};
 export default function RootLayout({children}:{children:React.ReactNode}) {

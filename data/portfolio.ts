@@ -6,6 +6,8 @@ export const portfolio = {
   linkedin:'https://www.linkedin.com/in/ram-undefined-0724b5456/',
   resume:'/resume.pdf', photo:'/profile.jpg',
   skills: [
+{"name":"React certification","key":"React","icon":"R","items":["React — W3Schools Advanced certificate"]},
+
   {
     "name": "Programming Languages",
     "key": "Languages",

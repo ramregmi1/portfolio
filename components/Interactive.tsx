@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {portfolio,githubHandle} from '@/data/portfolio';
-const commands:Record<string,string>={help:'Commands: help, about, skills, projects, education, contact, clear',about:'Ram Prasad Remi — Student developer. Turning curiosity into code and ideas into reality.',skills:portfolio.skills.map(s=>s.name+': '+(s.items.join(', ')||'Details pending')).join('\n'),projects:portfolio.projects.map(p=>p.title+(p.placeholder?' (placeholder)':'')).join('\n'),education:'Student developer. Institution, degree and dates pending.',contact:'Email: '+(portfolio.email||'Pending')+'\nGitHub: '+(portfolio.github||'Pending')+'\nLinkedIn: '+(portfolio.linkedin||'Pending')};
+const commands:Record<string,string>={help:'Commands: help, about, skills, projects, education, contact, clear',about:'Ram Prasad Remi — Student developer. Turning curiosity into code and ideas into reality.',skills:portfolio.skills.map(s=>s.name+': '+(s.items.join(', ')||'Details pending')).join('\n'),projects:portfolio.projects.map(p=>p.title+(p.placeholder?' (placeholder)':'')).join('\n'),education:'BSc. CSIT — Nepalaya College, Kalanki, Kathmandu. In progress. W3Schools Certified React Developer (Advanced).',contact:'Email: '+(portfolio.email||'Pending')+'\nGitHub: '+(portfolio.github||'Pending')+'\nLinkedIn: '+(portfolio.linkedin||'Pending')};
 type Line={text:string;kind?:string};
 export function Terminal(){
  const [lines,setLines]=useState<Line[]>([{text:"Welcome to Ram's digital workspace.",kind:'term-purple'},{text:'Type help to explore.'}]),[input,setInput]=useState('');const output=useRef<HTMLDivElement>(null),field=useRef<HTMLInputElement>(null);
@@ -11,7 +11,7 @@ export function Terminal(){
 }
 export function Resume(){
  const [status,setStatus]=useState('');
- return <div className="resume panel reveal"><div><p className="eyebrow">RESUME</p><h2>Let's look ahead.</h2><p>{portfolio.resume?'View or download my resume.':'My resume will be available here once the verified PDF is added.'}</p></div>{portfolio.resume?<a className="button outline" href={portfolio.resume} download>Download resume</a>:<button className="button outline" onClick={()=>setStatus('No verified resume file has been added yet.')}>Resume pending</button>}<span role="status" className="resume-status small-text">{status}</span></div>
+ return <div className="resume panel reveal"><div><p className="eyebrow">RESUME</p><h2>Let's look ahead.</h2><p>{portfolio.resume?'View or download my resume.':'My resume will be available here once the verified PDF is added.'}</p></div>{portfolio.resume?<div className="v3-resume-actions"><a className="button outline" href={portfolio.resume} target="_blank" rel="noopener noreferrer">View CV PDF</a><a className="button primary" href={portfolio.resume} download>Download CV</a></div>:<button className="button outline" onClick={()=>setStatus('No verified resume file has been added yet.')}>Resume pending</button>}<span role="status" className="resume-status small-text">{status}</span></div>
 }
 export function ContactLinks(){
  const links=[{label:'Email',value:portfolio.email,href:portfolio.email?'mailto:'+portfolio.email:'',caption:portfolio.email},{label:'GitHub',value:portfolio.github,href:portfolio.github,caption:githubHandle},{label:'LinkedIn',value:portfolio.linkedin,href:portfolio.linkedin,caption:'View profile'}];
