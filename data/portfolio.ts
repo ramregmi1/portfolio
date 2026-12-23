@@ -7,7 +7,7 @@ export const portfolio = {
   resume:'/resume.pdf', photo:'',
   skills: [
   {
-    "name": "Programming languages",
+    "name": "Programming Languages",
     "key": "Languages",
     "icon": "{ }",
     "items": [
@@ -18,39 +18,44 @@ export const portfolio = {
     ]
   },
   {
-    "name": "Frontend development",
+    "name": "Frontend Development",
     "key": "Frontend",
     "icon": "</>",
     "items": [
       "HTML",
       "CSS",
-      "Responsive design",
-      "DOM & events"
+      "Bootstrap",
+      "jQuery",
+      "Responsive Design",
+      "DOM"
     ]
   },
   {
-    "name": "Backend coursework",
+    "name": "Backend Coursework",
     "key": "Backend",
     "icon": "[ ]",
     "items": [
-      "PHP forms",
-      "Server-side scripting",
-      "AJAX & XML"
+      "PHP",
+      "AJAX",
+      "XML",
+      "JSON",
+      "Client-Server Architecture"
     ]
   },
   {
-    "name": "Databases — coursework",
+    "name": "Database Coursework",
     "key": "Databases",
-    "icon": "▤",
+    "icon": "DB",
     "items": [
       "SQL",
       "MySQL",
-      "Relational databases",
-      "DBMS"
+      "DBMS",
+      "Normalization",
+      "Relational Databases"
     ]
   },
   {
-    "name": "Developer tools",
+    "name": "Developer Tools",
     "key": "Tools",
     "icon": ">_",
     "items": [
@@ -61,18 +66,20 @@ export const portfolio = {
     ]
   },
   {
-    "name": "CSIT coursework",
+    "name": "Computer Science Coursework",
     "key": "Coursework",
-    "icon": "◎",
+    "icon": "CS",
     "items": [
-      "OOP",
-      "Data Structures & Algorithms",
-      "Computer Networks",
+      "Object-Oriented Programming",
+      "Data Structures and Algorithms",
       "Operating Systems",
-      "Database Management",
+      "Computer Networks",
+      "Artificial Intelligence",
       "Computer Graphics",
       "Cryptography",
-      "System Analysis & Design"
+      "Numerical Methods",
+      "System Analysis and Design",
+      "Digital Logic"
     ]
   }
 ] as Skill[],
