@@ -64,3 +64,11 @@
 
 #notes .section-head{flex-wrap:wrap}
 /* PORTFOLIO V3 END */
+/* SERVER CONTACT START */
+.contact-honeypot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.contact-notice{border:1px solid var(--line);border-radius:10px;padding:11px 13px;line-height:1.5;font-size:14px}
+.contact-notice.success{color:var(--text);border-color:#268e6b;background:color-mix(in srgb,#16a34a 14%,var(--surface))}
+.contact-notice.error{color:var(--text);border-color:#c24949;background:color-mix(in srgb,#dc2626 12%,var(--surface))}
+.contact-form button:disabled{cursor:wait;opacity:.65;transform:none}
+.contact-form>a.small-text{color:var(--accent)}
+/* SERVER CONTACT END */
