@@ -1,7 +1,8 @@
+import ModernProjects from '@/components/ModernProjects';
 import {Credentials,GitHubRepos,LearningNotes,CommandPalette} from '@/components/RecruiterExtras';
 import Navigation,{Logo} from '@/components/Navigation';
 import Globe from '@/components/Globe';
-import {SkillShowcase,ProjectShowcase} from '@/components/Showcases';
+import {SkillShowcase} from '@/components/Showcases';
 import {Terminal,Resume,ContactLinks,ContactForm,RevealAnimations} from '@/components/Interactive';
 import {portfolio,githubHandle} from '@/data/portfolio';
 
@@ -17,7 +18,7 @@ export default function Home(){
  <article className="panel mini reveal"><span className="panel-label">EDUCATION</span><h3>BSc. CSIT</h3><p>Nepalaya College, Kalanki, Kathmandu</p></article><article className="panel mini reveal"><span className="panel-label">CURRENTLY EXPLORING</span><h3>Web &amp; CS fundamentals</h3><p>React, data structures, algorithms and database-backed applications.</p></article><article className="panel mini reveal"><span className="panel-label">FOCUS</span><h3>Development</h3><p>Building knowledge through practice.</p></article>
  </div></section>
  <section id="skills" className="section wrap"><SectionHead label="TOOLKIT" title="Skills in development." note="Growing a practical foundation, one step at a time."/><SkillShowcase/></section>
- <section id="projects" className="section wrap"><SectionHead label="PROJECT SHOWCASE" title="Ideas into reality." note="Projects and guided practice examples."/><ProjectShowcase/></section>
+ <section id="projects" className="section wrap"><SectionHead label="PROJECT SHOWCASE" title="Ideas into reality." note="Projects and guided practice examples."/><ModernProjects/></section>
  <GitHubRepos/><Credentials/><LearningNotes/>
  <section id="journey" className="section wrap"><SectionHead label="THE JOURNEY" title="Always in progress." note="Learning, experimenting, and growing as a developer."/><div className="journey-grid"><div className="panel timeline reveal"><h3>Education &amp; milestones</h3><div className="timeline-item"><div className="timeline-dot"/><div><span className="panel-label">CURRENT</span><h4>Student developer</h4><p>Exploring programming and software development.</p></div></div><div className="timeline-item"><div className="timeline-dot"/><div><span className="panel-label">EDUCATION</span><h4>BSc. CSIT</h4><p>Nepalaya College, Kalanki, Kathmandu · In progress</p></div></div><div className="timeline-item"><div className="timeline-dot"/><div><span className="panel-label">CERTIFICATE · JUNE 2025</span><h4>Certified React Developer</h4><p>W3Schools — Advanced level. <a href="#credentials">View certificate</a></p></div></div></div><Terminal/></div></section>
  <section id="resume" className="section wrap"><Resume/></section>
