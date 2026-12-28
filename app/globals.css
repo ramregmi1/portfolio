@@ -124,3 +124,8 @@
 @media(max-width:600px){.mp-grid{grid-template-columns:1fr;gap:14px}.mp-preview{height:185px;min-height:185px}.mp-toolbar{gap:10px}.mp-filters button{padding:7px 10px;font-size:12px}.mp-search{max-width:none}.mp-body{padding:17px}.mp-action{gap:6px}.mp-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.mp-card,.mp-primary,.mp-secondary,.mp-filters button{transition:none}.mp-card:hover{transform:none}}
 /* MODERN PROJECT SHOWCASE END */
+
+/* Persistent owner workspace shortcut; keep the main navigation usable at narrower widths. */
+.career-access{white-space:nowrap;flex-shrink:0}.nav-resume-mobile{display:none}.nav-actions .icon-button{flex-shrink:0}
+@media (min-width:761px) and (max-width:1150px){.menu{display:grid}.nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);padding:18px 24px;flex-direction:column;align-items:stretch;gap:2px}.nav-links.open{display:flex}.nav-links a{padding:12px;font-size:16px}}
+@media (max-width:500px){.nav-actions .nav-resume{display:none}.nav-links .nav-resume-mobile{display:block}.nav{gap:8px}.nav-actions{gap:6px}.career-access.button.small{padding-inline:11px;font-size:13px}}
