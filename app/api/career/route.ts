@@ -148,6 +148,8 @@ export async function POST(req:NextRequest){
    }
    case 'activate_cv':
     requireId();await db.rpc('career_activate_cv',{p_id:id});return back(req,'saved','settings');
+   case 'contact_read':
+    requireId();await db.patch('portfolio_contact_messages',{id:'eq.'+id},{read_at:new Date().toISOString()});return back(req,'saved','messages');
    case 'seen':
     requireId();await db.patch('career_notifications',{id:'eq.'+id},{seen:true});return back(req,'saved','notifications');
    default:fail('invalid_input');
