@@ -5,7 +5,7 @@ const attempts = new Map();
 const windowMs = 10 * 60 * 1000;
 const limit = 4;
 const maxBytes = 16000;
-const emailPattern = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
+const emailPattern = /^[A-Z0-9._%+\-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
 const json = (body, status = 200, headers = {}) => Response.json(body, {
   status, headers: {'Cache-Control': 'no-store', ...headers}
 });
@@ -67,41 +67,36 @@ export async function POST(request) {
   const email = clean(body.email, 3, 254, true);
   const subject = clean(body.subject, 3, 120, true);
   const message = clean(body.message, 10, 3000);
-  if (!name || !email || !emailPattern.test(email) || !subject || !message) {
+  if (!name || !email || !emailPattern.test(email) || email.includes('..') || !subject || !message) {
     return json({message: 'Check your name, email, subject and message (10–3000 characters).'}, 400);
   }
-  const key = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.CONTACT_FROM_EMAIL?.trim();
-  const to = process.env.CONTACT_TO_EMAIL?.trim();
-  if (!key || !from || !to || !emailPattern.test(to)) {
-    return json({message: 'Email delivery is not configured. Please email Ram directly.'}, 503);
+  const base = process.env.CAREER_SUPABASE_URL?.trim().replace(/\/$/, '');
+  const key = process.env.CAREER_SUPABASE_ANON_KEY?.trim();
+  if (!base || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(base) || !key) {
+    return json({message: 'The private inbox is temporarily unavailable. Please email Ram directly.'}, 503);
   }
   if (!allowAttempt(request)) {
     return json({message: 'Too many messages. Please wait before trying again.'}, 429, {'Retry-After':'600'});
   }
   try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: email,
-        subject: '[Portfolio contact] ' + subject,
-        text: 'Name: ' + name + '\nEmail: ' + email + '\nSubject: ' + subject + '\n\n' + message
-      }),
-      signal: AbortSignal.timeout(10000)
+    // The public key can call only the validated, bounded inbox RPC. No service role is used.
+    const response = await fetch(base + '/rest/v1/rpc/portfolio_submit_contact', {
+      method: 'POST', headers: {'apikey': key, 'Content-Type': 'application/json'},
+      body: JSON.stringify({p_name:name, p_email:email, p_subject:subject, p_message:message}),
+      cache:'no-store', redirect:'error', signal: AbortSignal.timeout(10000)
     });
     if (!response.ok) {
-      // Log only the status, not the visitor's message or credentials.
-      console.error('Contact delivery provider rejected request. HTTP:', response.status);
-      return json({message: 'The email provider could not accept your message. Please email Ram directly or try later.'}, 502);
+      const result = await response.json().catch(()=>null);
+      if (result?.message === 'portfolio_contact_limit') {
+        return json({message:'The inbox has reached its submission limit. Please try later or email Ram directly.'},429);
+      }
+      console.error('Contact inbox rejected request. HTTP:', response.status);
+      return json({message:'The private inbox could not accept your message. Please email Ram directly or try later.'},502);
     }
-    const result = await response.json();
-    if (!result || typeof result.id !== 'string' || !result.id) return json({message:'Delivery could not be confirmed. Please email Ram directly.'},502);
-    return json({message: 'Thank you! Your message was accepted for email delivery.'});
+    if (await response.json() !== true) return json({message:'Your message could not be confirmed. Please email Ram directly.'},502);
+    return json({message:'Thank you! Your message has been saved to my private inbox.'});
   } catch {
-    console.error('Contact email request failed.');
-    return json({message: 'Email delivery is temporarily unavailable. Please email Ram directly.'}, 502);
+    console.error('Contact inbox request failed.');
+    return json({message:'The private inbox is temporarily unavailable. Please email Ram directly.'},502);
   }
 }
