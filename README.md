@@ -19,4 +19,8 @@ Project entries are clearly marked placeholders. For real projects, set placehol
 npm run typecheck
 npm run build
 ```
-Next.js static export writes `out/`, which can be deployed to static hosts. For Vercel, import the repo and use the Next.js preset.
+Use the Next.js preset for Vercel. The project includes server routes; do not configure the old static `out/` directory.
+
+## RPR Career Agent
+
+Private career administration at `/admin/career/`, with a scheduled GitHub Actions worker, owner-only Supabase Auth and storage, deterministic job matching, and optional Gemini/Gmail. No applications are sent by default. See [setup, safety controls and tests](docs/CAREER_AGENT.md).

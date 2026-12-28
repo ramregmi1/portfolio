@@ -1,0 +1,42 @@
+name: RPR Career Agent
+on:
+  schedule:
+    - cron: '15 1 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (no Gmail sends, monitoring or daily email)'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: rpr-career-agent
+  cancel-in-progress: false
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test scripts/career/*.test.mjs
+      - name: Run private career worker
+        env:
+          CAREER_SUPABASE_URL: ${{ secrets.CAREER_SUPABASE_URL }}
+          CAREER_OWNER_ID: ${{ secrets.CAREER_OWNER_ID }}
+          CAREER_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.CAREER_SUPABASE_SERVICE_ROLE_KEY }}
+          CAREER_DRY_RUN: ${{ github.event_name == 'schedule' && vars.CAREER_DRY_RUN || github.event_name == 'workflow_dispatch' && toJSON(inputs.dry_run) || 'true' }}
+          CAREER_ENABLE_REAL_SENDING: ${{ secrets.CAREER_ENABLE_REAL_SENDING }}
+          CAREER_ENABLE_GMAIL_MONITORING: ${{ secrets.CAREER_ENABLE_GMAIL_MONITORING }}
+          CAREER_ENABLE_DAILY_SUMMARY: ${{ secrets.CAREER_ENABLE_DAILY_SUMMARY }}
+          CAREER_GMAIL_CLIENT_ID: ${{ secrets.CAREER_GMAIL_CLIENT_ID }}
+          CAREER_GMAIL_CLIENT_SECRET: ${{ secrets.CAREER_GMAIL_CLIENT_SECRET }}
+          CAREER_GMAIL_REFRESH_TOKEN: ${{ secrets.CAREER_GMAIL_REFRESH_TOKEN }}
+          CAREER_SUMMARY_EMAIL: ${{ secrets.CAREER_SUMMARY_EMAIL }}
+          CAREER_GEMINI_KEY: ${{ secrets.CAREER_GEMINI_KEY }}
+          CAREER_GEMINI_MODEL: ${{ vars.CAREER_GEMINI_MODEL }}
+          CAREER_GEMINI_FREE_TIER_CONFIRMED: ${{ vars.CAREER_GEMINI_FREE_TIER_CONFIRMED }}
+        run: node scripts/career/run.mjs
